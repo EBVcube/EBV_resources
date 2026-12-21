@@ -1650,7 +1650,8 @@ Pereira, 2022), a community-composition EBV available on the <a href="https://po
 <code>ebv_download</code> and inspecting its structure and metadata with
 <code>ebv_datacubepaths</code> and <code>ebv_properties</code>.</p>
 <pre class="r"><code>library(ebvcube)</code></pre>
-<pre><code>## ebvcube 0.5.3</code></pre>
+<pre><code>## Warning: package &#39;ebvcube&#39; was built under R version 4.5.3</code></pre>
+<pre><code>## ebvcube 0.6.0</code></pre>
 <pre class="r"><code># Download dataset (id = 30) from the EBV Data Portal.
 # ebv_download returns the path to the netCDF it writes.
 file &lt;- ebv_download(id = 30, outputdir = tempdir(), overwrite = TRUE)</code></pre>
@@ -1856,7 +1857,7 @@ to prepare EBVCubes for publication through the <a href="https://portal.geobon.o
 <h1>Session information</h1>
 <p>Record the package version and R session information.</p>
 <pre class="r"><code>packageVersion(&quot;ebvcube&quot;)</code></pre>
-<pre><code>## [1] &#39;0.5.3&#39;</code></pre>
+<pre><code>## [1] &#39;0.6.0&#39;</code></pre>
 <pre class="r"><code>sessionInfo()</code></pre>
 <pre><code>## R version 4.5.1 (2025-06-13 ucrt)
 ## Platform: x86_64-w64-mingw32/x64
@@ -1879,7 +1880,7 @@ to prepare EBVCubes for publication through the <a href="https://portal.geobon.o
 ## [1] stats     graphics  grDevices utils     datasets  methods   base     
 ## 
 ## other attached packages:
-## [1] ebvcube_0.5.3
+## [1] ebvcube_0.6.0
 ## 
 ## loaded via a namespace (and not attached):
 ##  [1] gtable_0.3.6          xfun_0.54             bslib_0.9.0          
