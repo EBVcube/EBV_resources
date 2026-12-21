@@ -1,9 +1,7 @@
 ---
 title: "Code example for the ebvcube R package paper"
 output:
-  html_document:
-    df_print: paged
-  html_notebook: null
+  html_document
 ---
 
 This notebook accompanies Section 3 of *ebvcube: An R package for multidimensional geospatial data of Essential Biodiversity Variables*. [DOI]
@@ -71,11 +69,14 @@ print(dc)
 
 ```{r read-raster}
 # All three time steps (1900, 2015, 2050) for forest birds (entity 2).
-data <- ebv_read(file, dc, entity = 2, timestep = 1:3, type = "r")
+data <- ebv_read(file, dc, entity = 2:3, timestep = 1:3, type = "r")
 print(data)
+
+# Calculate mean species richness across grid cells for each entity and time step.
+round(terra::global(data, fun = "mean", na.rm = TRUE), 2)
 ```
 
-The SpatRaster contains one layer per timestep on a global one-degree grid (180 rows and 360 columns) in EPSG:4326.
+The SpatRaster contains one layer per entity and timestep on a global one-degree grid (180 rows and 360 columns) in EPSG:4326.
 
 `ebv_analyse` calculates summary statistics for a bounding box covering Mexico and Central America.
 
@@ -85,7 +86,7 @@ bb <- c(xmin = -118, xmax = -86, ymin = 14, ymax = 33)
 reg <- ebv_analyse(
   file, dc, entity = 2, timestep = 1:3, subset = bb, verbose = FALSE
 )
-reg[c("mean", "n")]
+reg[c("mean", "n", "NAs")]
 ```
 
 For this subset, the paper reports a mean of 65.95752 species per cell and `n = 1824`, corresponding to 608 cells per timestep.
