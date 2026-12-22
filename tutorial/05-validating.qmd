@@ -11,7 +11,7 @@ By the end you will be able to:
 
 In [@sec-creating] you created an EBVCube and checked that data could be written to it. This unit is the final check before upload. It does not prove that the underlying science is correct; it confirms that the file contains the data and metadata you intended to publish.
 
-Use the metadata JSON, source rasters, and creation settings from Units 3 and 4 as your reference. The file alone cannot tell you what its intended extent, units, or values should have been.
+Use the metadata JSON, source rasters, and creation settings from [@sec-preparing] and [@sec-creating] as your reference. The file alone cannot tell you what its intended extent, units, or values should have been.
 
 Validation has four parts:
 
@@ -49,14 +49,13 @@ Does the file describe the data accurately?
 
 ## Choose the file and slice to inspect
 
-The rendered examples use the tutorial reference dataset (portal ID 30), so that the map and trend are visible in this unit. When validating your own file, replace `nc` with the path to the EBVCube you created in [@sec-creating]. The example selects the first available data cube, its first entity, and its final time step. These are choices for inspection, not assumptions about your data: replace them with the cube, entity, and date you want to check.
+The rendered examples use the tutorial reference dataset (id = 30), so that the map and trend are visible in this unit. When validating your own file, replace `nc` with the path to the EBVCube you created in [@sec-creating]. The example selects the first available data cube, its first entity, and its final time step. These are choices for inspection, not assumptions about your data: replace them with the cube, entity, and date you want to check.
 
 ```{r}
-#| cache: true
 library(ebvcube)
 
-# Tutorial reference dataset. The download is cached in the temporary folder
-# during the render, so it is not requested again when already present.
+# Tutorial reference dataset. Quarto's `freeze: auto` re-runs this file only
+# when the file itself changes, so the download is not repeated on every render.
 nc <- ebv_download(id = 30, outputdir = tempdir(), overwrite = FALSE)
 
 # To validate your own file instead, use for example:
@@ -82,7 +81,7 @@ props@spatial$extent
 props@temporal$dates
 ```
 
-Compare this output with the metadata and source data you prepared. The number of paths should equal the number of scenario--metric combinations you intended to create. For the tutorial reference dataset, that is three scenarios times three metrics, or nine paths. A file without scenarios can correctly have only one path per metric.
+Compare this output with the metadata and source data you prepared. The number of paths should equal the number of scenario–metric combinations you intended to create. For the tutorial reference dataset, that is three scenarios times three metrics, or nine paths. A file without scenarios can correctly have only one path per metric.
 
 Check that the entity names, spatial extent, and dates match what you declared. A missing cube, an unexpected entity name, or an empty time axis is a reason to return to the creation workflow before uploading.
 
@@ -157,13 +156,8 @@ ggplot2::ggplot(trend_data, ggplot2::aes(date, value)) +
 
 :::
 
-::: {.callout-note appearance="simple" title="If a custom map looks shifted by 180°"}
-This can happen when a raster uses the `[0, 360]` longitude convention and you add a `[-180, 180]` basemap. When creating your own map from `ebv_read()`, rotate the raster before plotting. This changes the display raster, not the EBVCube file.
-
-```r
-r <- ebv_read(nc, dc, entity = entity, timestep = timestep, type = "r")
-r <- terra::rotate(r)
-```
+::: {.callout-note appearance="simple"}
+If a map you build yourself from `ebv_read()` appears shifted by 180°, the raster is using the `[0, 360]` longitude convention while the basemap uses `[-180, 180]`. [@sec-troubleshooting] has the one-line fix.
 :::
 
 ## 4. Compare against your metadata
@@ -185,7 +179,7 @@ The title, entity names, temporal coverage, metric name, description, and units 
 
 Before continuing to the portal, confirm the following:
 
-- [ ] The data-cube paths contain every scenario--metric combination I intended to create.
+- [ ] The data-cube paths contain every scenario–metric combination I intended to create.
 - [ ] The entity names, spatial extent, and dates agree with my metadata and source data.
 - [ ] The selected slices contain valid pixels and values in the expected range.
 - [ ] A map of at least one slice appears in the expected location.

@@ -27,7 +27,7 @@ BiocManager::install(c("rhdf5", "DelayedArray", "HDF5Array"))
 library(ebvcube)
 ```
 
-If `BiocManager` is already installed, the first line can be skipped. It selects the Bioconductor release that is compatible with your R version.
+If `BiocManager` is already installed, the first line can be skipped.
 :::
 
 ::: {.callout-note collapse="true" title="package 'ebvcube' is not available for this version of R"}

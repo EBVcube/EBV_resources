@@ -8,7 +8,7 @@ By the end you will be able to:
 -   verify your setup by loading the package and opening an example dataset.
 :::
 
-This unit prepares your machine for the rest of the tutorial. You install `ebvcube` and its dependencies, then test the installation by opening an example dataset. Once that works, you are ready to prepare your own data in [Unit 3](03-preparing-data.qmd).
+This unit prepares your machine for the rest of the tutorial. You install `ebvcube` and its dependencies, then test the installation by opening an example dataset. Once that works, you are ready to prepare your own data in [@sec-preparing].
 
 ## What you need first
 
@@ -19,7 +19,7 @@ Before installing `ebvcube`, make sure you have:
 ::: {.g-col-12 .g-col-md-6 .border .rounded .p-3}
 **R ≥ 4.2.0** [required]{.badge .bg-secondary}
 
-[The minimum version `ebvcube` supports. Check yours with `R.version.string`, and if it is older, update R first, or CRAN will refuse to install the package.]{.small .text-muted}
+[The minimum version `ebvcube` supports. Check yours with `R.version.string`; if it is older, update R first, otherwise `install.packages("ebvcube")` will fail.]{.small .text-muted}
 :::
 
 ::: {.g-col-12 .g-col-md-6 .border .rounded .p-3}
@@ -31,7 +31,7 @@ Before installing `ebvcube`, make sure you have:
 :::
 
 ::: {.callout-note collapse="true" title="What about HDF5 and GDAL?"}
-On Windows and macOS, you will usually not need to install **HDF5** or **GDAL** yourself. Bioconductor supplies HDF5 through `rhdf5`, while CRAN binary builds of `terra` normally include the spatial libraries they need. Linux installations can require additional system libraries; [Unit 7](07-troubleshooting.qmd) covers the common fixes.
+On Windows and macOS, you will usually not need to install **HDF5** or **GDAL** yourself. Bioconductor supplies HDF5 through `rhdf5`, while CRAN binary builds of `terra` normally include the spatial libraries they need. Linux installations can require additional system libraries; [@sec-troubleshooting] covers the common fixes.
 :::
 
 ## Installing `ebvcube` from CRAN
@@ -113,9 +113,9 @@ prop@general$title
 ::: {.callout-important collapse="true" title="Why is the test file different from the tutorial example?"}
 They are two different published datasets, which can be easy to miss.
 
-The file bundled inside `ebvcube` is a spatial subset of **[Local bird diversity (cSAR/BES-SIM)](https://portal.geobon.org/ebv-detail?id=1)**, portal id = 1. The dataset this tutorial follows is **Global trends in biodiversity (BES-SIM cSAR-iDiv)**, portal id = 30. They share a lead author and a model family, which is why the names look so similar, but they are separate published products: id = 1 covers 1900–2015 with no scenarios, while id = 30 covers 1900, 2015 and 2050 across three SSP×RCP scenarios.
+The file bundled inside `ebvcube` is a spatial subset of **[Local bird diversity (cSAR/BES-SIM)](https://portal.geobon.org/ebv-detail?id=1)**, id = 1. The dataset this tutorial follows is **Global trends in biodiversity (BES-SIM cSAR-iDiv)**, id = 30. They share a lead author and a model family, which is why the names look so similar, but they are separate published products: id = 1 covers 1900–2015 with no scenarios, while id = 30 covers 1900, 2015 and 2050 across three SSP×RCP scenarios.
 
-We use the bundled file here and only here, because verifying an installation should not depend on a working internet connection. The tutorial's scenario-based reference dataset is id = 30.
+The bundled file is used here and only here, because verifying an installation should not depend on a working internet connection. The tutorial's scenario-based reference dataset is id = 30.
 :::
 
 If the title prints, your installation is working. You can then optionally download the tutorial's scenario-based reference dataset from the portal (≈ 3.3 MB). This second check requires an internet connection:
@@ -129,5 +129,5 @@ prop@general$title
 ```
 
 ::: {.callout-tip appearance="simple"}
-**Checkpoint.** Your setup is complete when `library(ebvcube)` loads without error and `ebv_properties()` prints the title of the bundled dataset. Downloading id = 30 is an optional connectivity check. Once the installation check works, you are ready to prepare biodiversity data in [Unit 3](03-preparing-data.qmd).
+**Checkpoint.** Your setup is complete when `library(ebvcube)` loads without error and `ebv_properties()` prints the title of the bundled dataset. Downloading id = 30 is an optional connectivity check. Once the installation check works, you are ready to prepare biodiversity data in [@sec-preparing].
 :::

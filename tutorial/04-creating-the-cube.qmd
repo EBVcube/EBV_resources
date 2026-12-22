@@ -10,46 +10,44 @@ By the end you will be able to:
 - create a species-level EBVCube with `ebv_create_taxonomy()` when taxonomic information is required.
 :::
 
-This unit covers the core creation workflow: turning prepared data and metadata into an EBVCube. We use published dataset id = 30 as a controlled example. The source netCDF and its matching metadata JSON are downloaded, and part of the dataset is then reconstructed in a new file.
+This unit covers steps 2 to 4 of the creation workflow set out in [@sec-preparing]: turning prepared data and metadata into a finished EBVCube. Published dataset id = 30 serves as a controlled example. The source netCDF and its matching metadata JSON are downloaded, and part of the dataset is then reconstructed in a new file.
 
 The workflow follows a simple **round trip**: read a data slice from the published EBVCube, write the same values into a newly created EBVCube, and compare the result with the source. This lets you practise the complete creation workflow without needing your own raster data.
 
 ::: {.grid}
 
 ::: {.g-col-12 .g-col-sm-6 .g-col-md-3 .border .rounded .p-3}
-[STEP 1]{.small .text-success}\
+[STEP 2]{.small .text-success}\
 `ebv_create()`
 [Creates an empty EBVCube whose structure is defined by the metadata JSON.]{.small .text-muted}
 :::
 
 ::: {.g-col-12 .g-col-sm-6 .g-col-md-3 .border .rounded .p-3}
-[STEP 2]{.small .text-success}\
+[STEP 3]{.small .text-success}\
 `ebv_add_data()`
 [Writes raster values to a selected scenario, metric, entity, and time step.]{.small .text-muted}
 :::
 
 ::: {.g-col-12 .g-col-sm-6 .g-col-md-3 .border .rounded .p-3}
-[STEP 3]{.small .text-success}\
-`ebv_analyse()`
-[Summarises the source and reconstructed data so their values can be checked.]{.small .text-muted}
+[STEP 4]{.small .text-success}\
+`ebv_attribute()`
+[Corrects a stored metadata value afterwards, without rebuilding the file. Only when needed.]{.small .text-muted}
 :::
 
 ::: {.g-col-12 .g-col-sm-6 .g-col-md-3 .border .rounded .p-3}
-[STEP 4]{.small .text-success}\
-Optional extensions
+[CHECK]{.small .text-secondary}\
+Round trip
 
-[Rebuild every cube, correct metadata, or add a species taxonomy.]{.small .text-muted}
+[Reads the written values back and compares them with the source. Full validation follows in [@sec-validating].]{.small .text-muted}
 :::
 
 :::
 
 
 ::: {.callout-note appearance="simple"}
-**What we are rebuilding.** Dataset id = 30 contains three entities (*All birds*, *Forest birds*, and *Non-forest birds*), three metrics, three SSP-RCP scenarios, and three time steps (1900, 2015, and 2050).
+**What you are rebuilding.** Dataset id = 30 holds three entities (*All birds*, *Forest birds*, *Non-forest birds*), three metrics, three SSP-RCP scenarios, and three time steps (1900, 2015, 2050). That is the **nine data cubes** counted in [@sec-preparing], from `scenario_1/metric_1/ebv_cube` to `scenario_3/metric_3/ebv_cube`; `metric_1` is species richness.
 
-Each scenario–metric combination is stored as a separate data cube, giving **nine data cubes** in total, from `scenario_1/metric_1/ebv_cube` to `scenario_3/metric_3/ebv_cube`. `metric_1` represents species richness.
-
-In this unit, you create the full nine-cube structure but populate only **one** cube with real data. The same procedure can then be repeated for the remaining cubes.
+Here you create the full nine-cube structure but populate only **one** cube with real data. The same procedure repeats for the rest.
 :::
 
 
@@ -82,7 +80,7 @@ library(ebvcube)
 work_dir <- file.path(tempdir(), "ebvcube_id30")
 dir.create(work_dir, recursive = TRUE, showWarnings = FALSE)
 
-# Download the published source file and define the file we will create.
+# Download the published source file and define the file you will create.
 source_id <- 30L
 orig <- ebv_download(id = source_id, outputdir = work_dir, overwrite = FALSE)
 new_nc <- file.path(work_dir, "ebvcube_id30_single_cube.nc")
@@ -144,7 +142,7 @@ If only three paths are returned and they contain no scenario level, check that 
 ## Populate a data cube with `ebv_add_data()`
 Now populate one of the nine data cubes. When scenarios are present, `ebv_add_data()` uses the scenario, metric, entity, and timestep arguments to determine where the supplied values are written.
 
-For this example, the values come from the published EBVCube itself. We read species richness for *Forest birds* (`entity = 2`) under scenario 1 for all three time steps, then write those values to the corresponding cube in the newly created file. `type = "a"` returns the values as an array suitable for this workflow.
+For this example, the values come from the published EBVCube itself: read species richness for *Forest birds* (`entity = 2`) under scenario 1 for all three time steps, then write those values to the corresponding cube in the newly created file. `type = "a"` returns the values as an array suitable for this workflow.
 
 
 ```{r}
@@ -172,23 +170,9 @@ ebv_add_data(
 
 For your own dataset, `data` would contain the values produced by your analysis or model. Depending on your workflow, these can be supplied as an array or from a GeoTIFF. When using a multi-band GeoTIFF, use `band` to specify which raster bands correspond to the selected time steps.
 
-## Verify the reconstructed EBVCube
+## Close the round trip
 
-Before extending the workflow, verify that the values were written correctly. First, use `ebv_analyse()` to compare simple summaries of the source and reconstructed data:
-
-
-```{r}
-#| eval: false
-orig_stats <- ebv_analyse(orig, source_cube, entity = source_entity,
-                          verbose = FALSE)
-new_stats <- ebv_analyse(new_nc, source_cube, entity = source_entity,
-                         verbose = FALSE)
-
-orig_stats[c("mean", "n")]
-new_stats[c("mean", "n")]
-```
-
-The mean and number of valid pixels should agree between the two files. This provides a useful summary check, but we can also compare the values directly.
+One check belongs here rather than in the validation unit, because it is specific to the reconstruction: read the values back out of the new file and compare them with the slice you wrote.
 
 ```{r}
 #| eval: false
@@ -201,16 +185,9 @@ isTRUE(all.equal(slice, reconstructed_slice, check.attributes = FALSE))
 #> [1] TRUE
 ```
 
-A result of `TRUE` confirms that the values read from the reconstructed cube match the source layers.
+`TRUE` confirms that the values read from the reconstructed cube match the source layers. Keep the entity identifier consistent throughout: you populated *Forest birds* (`entity = 2`), and the other entities in this cube still contain only fill values.
 
-The entity identifier must remain consistent throughout the check. We populated *Forest birds* (`entity = 2`); the other entities in this cube still contain only fill values.
-
-You can also map one time step as a visual check:
-
-```{r}
-#| eval: false
-ebv_map(new_nc, source_cube, entity = source_entity, timestep = 3, classes = 5)
-```
+Structure, value ranges, maps, and metadata are checked in [@sec-validating], with `ebv_datacubepaths()`, `ebv_analyse()`, `ebv_map()`, and `ebv_trend()`. Run those once the file is complete, rather than twice on a half-populated one.
 
 ::: {.callout-note collapse="true" title="Optional: rebuild every cube in the example"}
 To reconstruct the entire published dataset, start from a **new empty EBVCube** and repeat the same operation for every scenario, metric, and entity.
@@ -253,7 +230,7 @@ for (s in 1:3) {
 }
 ```
 
-After the loop, use the same verification steps shown above on one or more selected layer, replacing `new_nc` with `full_nc`.
+After the loop, repeat the round-trip check above on one or more selected layers, replacing `new_nc` with `full_nc`.
 
 :::
 ::: {.callout-note collapse="true" title="Optional: correct metadata with `ebv_attribute()`"}
@@ -349,7 +326,7 @@ This provides a useful visual inspection of the file before moving on to validat
 
 
 ::: {.callout-tip appearance="simple"}
-**Checkpoint.** You created an empty EBVCube with `ebv_create()`, confirmed its nine scenario–metric data cubes, populated one of them with `ebv_add_data()`, and verified that the written values match the published source.
+**Checkpoint.** You created an empty EBVCube with `ebv_create()`, confirmed its nine scenario–metric data cubes, populated one of them with `ebv_add_data()`, and confirmed that the written values match the published source.
 
 You now have a populated `.nc` file ready for the validation and visualisation steps in [@sec-validating].
 :::

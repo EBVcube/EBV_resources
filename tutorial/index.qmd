@@ -24,7 +24,10 @@ EBV framework, you can jump straight to any unit below.
 :::
 
 ::: {.callout-note appearance="simple" title="Four names to keep separate"}
-An **Essential Biodiversity Variable (EBV)** is a standardised measurement used to describe and track an important aspect of biodiversity. An **EBVCube** is the standardised file that stores gridded EBV data and the information needed to interpret it. **`ebvcube`** is the R package used to inspect, read, visualise and create EBVCubes. The **EBV Data Portal** is the online service where datasets can be discovered, submitted, published and explored.
+-   **Essential Biodiversity Variable (EBV)** — a standardised measurement used to describe and track an important aspect of biodiversity.
+-   **EBVCube** — the standardised file that stores gridded EBV data and the information needed to interpret it.
+-   **`ebvcube`** — the R package used to inspect, read, visualise and create EBVCubes.
+-   **EBV Data Portal** — the online service where datasets are discovered, submitted, published and explored.
 :::
 
 
@@ -80,13 +83,9 @@ The figure uses the tutorial's bird-diversity example to illustrate this structu
 ::: {.callout-note appearance="simple"}
 **Metrics** and **scenarios** are not dimensions. They organise the four-dimensional data cubes inside an EBVCube.
 
-A **metric** is what is measured, for example species richness, the relative change in species richness, or its uncertainty. Each metric group contains one four-dimensional data array named `ebv_cube`, with the dimensions `lon`, `lat`, `time` and `entity`.
+A **metric** is what is measured, for example species richness or its uncertainty. A **scenario** is an optional higher-level group, normally used for projected data under alternative future pathways. Each scenario–metric combination holds one four-dimensional array named `ebv_cube`, addressed as `scenario_1/metric_1/ebv_cube`.
 
-A **scenario** is an optional higher-level group, normally used for projected data. For example, the same metric may be modelled under several alternative future land-use pathways. When scenarios are present, each metric is stored separately within each scenario: `scenario_1/metric_1/ebv_cube`.
-
-If a dataset has 3 scenarios and 3 metrics, it therefore contains 9 scenario–metric
-combinations and 9 `ebv_cube` data arrays. All of these cubes use the same four-dimensional
-structure.
+[@sec-intro] explains this hierarchy in full.
 :::
 
 
@@ -113,7 +112,7 @@ flowchart LR
 
 ## One real dataset, start to finish
 
-This published dataset illustrates how an EBVCube stores several scenarios and metrics. The later units identify the exact example inputs used in their code; the same creation workflow can be applied to your own data.
+This published dataset illustrates how an EBVCube stores several scenarios and metrics. Each unit states which example inputs its code uses, and the same creation workflow applies to your own data.
 
 
 ::: {.callout-note}
@@ -141,7 +140,7 @@ library(ebvcube)
 ebv_download(id = 30, outputdir = tempdir(), overwrite = FALSE)
 ```
 
-Keep this example in mind as you learn the workflow: its nine scenario–metric combinations show how several four-dimensional data cubes can coexist in one file. To create your *own* EBVCube, replace the example metadata and data where the units indicate. Your entities, metrics, scenarios, dimensions and metadata may differ.
+To create your *own* EBVCube, replace the example metadata and data where the units indicate; your entities, metrics, scenarios and dimensions may differ.
 
 :::
 
@@ -221,7 +220,7 @@ before moving on.
 ::: {.grid}
 
 ::: {.g-col-12 .g-col-md-6}
-You do not need prior knowledge of EBVs, netCDF files or the EBV Data Portal. [Unit 1](01-introduction.qmd) introduces the concepts and vocabulary used throughout the tutorial.
+You do not need prior knowledge of EBVs, netCDF files or the EBV Data Portal. [@sec-intro] introduces the concepts and vocabulary used throughout the tutorial.
 
 It helps to be comfortable with:
 

@@ -44,6 +44,9 @@ book:
     - 07-troubleshooting.qmd
     - 08-resources.qmd
 
+language:
+  crossref-ch-prefix: "Unit"
+
 bibliography: references/references.bib
 csl: references/apa.csl
 
@@ -61,7 +64,7 @@ format:
     number-sections: true
     fig-align: center
     fig-cap-location: bottom
-
+    
 execute:
   echo: true
   warning: false

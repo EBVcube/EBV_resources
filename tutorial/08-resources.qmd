@@ -1,7 +1,7 @@
-# Further reading and references {#sec-resources}
+# Resources and references {#sec-resources}
 
 ::: {.callout-note appearance="simple" title="In this unit"}
-By the end of this unit, you will be able to:
+By the end you will be able to:
 
 - choose the appropriate documentation, specification, or portal resource for your next task;
 - find the source code and the right route for package or portal support; and
@@ -34,9 +34,9 @@ For the complete submission workflow, return to [@sec-uploading]. If a file is n
 
 ## Getting help and reporting problems
 
-For a reproducible package error or a feature request, open an issue in the [`ebvcube` GitHub issue tracker](https://github.com/EBVcube/ebvcube/issues). For a question about how to use the package, begin with the function reference and troubleshooting guide; if you need to open an issue, include the error message, `sessionInfo()`, the installed package version, and a minimal reproducible example where possible.
+[@sec-troubleshooting] sets out the support routes in full: how to tell whether a problem belongs to the package or to the portal, where to report each, and what to include so that a report can be acted on. Start there.
 
-For a portal upload, metadata-form, review, or dataset-specific problem, use the contact route provided by the portal. The troubleshooting guide in [@sec-troubleshooting] will help you identify whether the issue belongs with the package or the portal before you ask for help.
+One point is specific to this unit. For a question about how a function behaves — which arguments it accepts, what it returns — read the [function reference](https://rdrr.io/cran/ebvcube/man/) before opening an issue. Most argument-level questions are answered there, and the answer arrives immediately.
 
 ::: {.callout-tip appearance="simple"}
 **Checkpoint.** You can now locate the documentation and specification that match your task, find the appropriate support route, and cite both the software and the dataset used in your work. All external links in this unit were checked on 1 September 2026.

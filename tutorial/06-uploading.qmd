@@ -17,7 +17,7 @@ You prepared the metadata in [@sec-preparing], then built and validated the netC
 [STEP 1]{.small .text-success}\
 **Open the submission**
 
-[Resume the portal draft from Unit 3, or start a new upload if you created the metadata JSON in R.]{.small .text-muted}
+[Resume the portal draft from [@sec-preparing], or start a new upload if you created the metadata JSON in R.]{.small .text-muted}
 :::
 
 ::: {.g-col-12 .g-col-md-4 .border .rounded .p-3}
@@ -46,7 +46,7 @@ If you created the metadata JSON in R with `ebv_metadata()`, start a new upload 
 
 ## Uploading your netCDF
 
-The *Data upload* tab offers two ways to submit: a ZIP of GeoTIFFs or a netCDF built with the `ebvcube` package. You built the netCDF, so choose that option and upload your `.nc` file.
+This is the second visit to the *Data upload* tab you used in [@sec-preparing] to download the metadata JSON (@fig-upload-data). It offers two ways to submit: a ZIP of GeoTIFFs, or a netCDF built with the `ebvcube` package. You built the netCDF, so choose that option and upload your `.nc` file.
 
 ::: {.callout-tip appearance="simple" title="Add a preview image"}
 The portal accepts a JPG or PNG preview image. A small map of a single slice exported from `ebv_map()` is a clear choice and makes your dataset easier to recognise in the catalogue. If the portal flags a problem with the submission, return to the checks in [@sec-validating], correct the relevant file or metadata, and upload the revised file.
@@ -60,20 +60,20 @@ Published datasets appear in the public catalogue and can be downloaded with `eb
 
 ## After publication: DOI, citation, and versions
 
-On publication, the portal page displays the dataset DOI and citation. You can see these on the live page for the running example, [dataset ID 30](https://portal.geobon.org/ebv-detail?id=30), together with its version history.
+On publication, the portal page displays the dataset DOI and citation. You can see these on the live page for the running example, [dataset id = 30](https://portal.geobon.org/ebv-detail?id=30), together with its version history.
 
 ::: {.callout-note appearance="simple" title="Cite the dataset, not the package"}
 Use the dataset DOI when citing your data — not the `ebvcube` package citation, which credits the software rather than the dataset. If you later revise the data, use the portal's versioning workflow and keep the netCDF file, metadata JSON, and description of the changes together. This preserves a clear record of what each version represents.
 :::
 
 <iframe src="https://portal.geobon.org/ebv-detail?id=30"
-        title="EBV Data Portal page for dataset ID 30 (Global trends in biodiversity, BES-SIM cSAR-iDiv)"
+        title="EBV Data Portal page for dataset id = 30 (Global trends in biodiversity, BES-SIM cSAR-iDiv)"
         width="100%" height="600"
         style="border:1px solid #ddd; border-radius:6px;"
         loading="lazy">
 </iframe>
 
-<p>If the page does not load, <a href="https://portal.geobon.org/ebv-detail?id=30">open dataset ID 30 on the EBV Data Portal</a>.</p>
+<p>If the page does not load, <a href="https://portal.geobon.org/ebv-detail?id=30">open dataset id = 30 on the EBV Data Portal</a>.</p>
 
 ::: {.callout-tip appearance="simple"}
 **Checkpoint.** Your validated netCDF is attached to a portal submission, and you know how to submit it for review. After publication, use the dataset page to find its DOI, citation, and version information. If anything snagged along the way, [@sec-troubleshooting] collects the fixes for the problems that come up most often.

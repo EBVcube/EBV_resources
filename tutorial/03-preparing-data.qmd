@@ -4,32 +4,41 @@
 By the end you will be able to:
 
 - identify the data and metadata needed to create an EBVCube;
-- interpret the scenario–metric structure of a EBVCube;
+- interpret the scenario–metric structure of an EBVCube;
 - distinguish data cubes from the spatial layers used to populate them;
-- create a metadata JSON through the EBV Data Portal or  R;
+- create a metadata JSON through the EBV Data Portal or in R;
 - prepare your own biodiversity data for EBVCube creation.
 :::
 
 Until now, you have explored a published EBVCube. In this unit, you will look more closely at how that file is organised and identify the information and data needed to create one yourself.
 
-Creating an EBVCube involves four main steps: **(1)** prepare the metadata, **(2)** create an empty netCDF with the intended structure, **(3)** populate its data cubes, and **(4)** adjust attributes where needed. This unit focuses on preparing the data and metadata required for the first step. In [Unit 4](04-creating-the-cube.qmd), you will use them to create and populate the file.
+Creating an EBVCube takes four steps, each with its own function:
+
+| Step | What it does | Function | Where |
+|---|---|---|---|
+| 1 | Prepare the metadata JSON | portal form or `ebv_metadata()` | this unit |
+| 2 | Create an empty netCDF with the intended structure | `ebv_create()` | [@sec-creating] |
+| 3 | Populate its data cubes | `ebv_add_data()` | [@sec-creating] |
+| 4 | Adjust attributes where needed | `ebv_attribute()` | [@sec-creating] |
+
+This unit covers step 1, and the data you will need for step 3.
 
 ::: {.callout-note appearance="simple" title="How to use this unit"}
-**Follow the example** - This is the main route through the unit. You do not need your own raster data: dataset id = 30 provides a real, published EBVCube that you can use to understand the required structure and metadata.
+**Follow the example** — This is the main route through the unit. You do not need your own raster data: dataset id = 30 provides a real, published EBVCube that you can use to understand the required structure and metadata.
 
-**Apply it to your own data** - If you already have model outputs or other biodiversity data, you can use the preparation checklist in this unit to get them ready for EBVCube creation.
+**Apply it to your own data** — If you already have model outputs or other biodiversity data, you can use the preparation checklist in this unit to get them ready for EBVCube creation.
 :::
 
 ## Inspect the structure of a published EBVCube
 
-Start by inspecting the structure of dataset id = 30, the published EBVCube used throughout this tutorial. The dataset contains **three scenarios** and **three metrics**. Since each scenario–metric combination is stored as a separate data cube, we expect the file to contain nine data cubes.
+Start by inspecting the structure of dataset id = 30, the published EBVCube used throughout this tutorial. The dataset contains **three scenarios** and **three metrics**. Since each scenario–metric combination is stored as a separate data cube, the file should contain nine data cubes.
 
 
 ```{r}
 #| eval: false
 # Load library 
 library(ebvcube)
-# Download dataset with id=30
+# Download dataset id = 30
 file <- ebv_download(id = 30, outputdir = tempdir(), overwrite = FALSE)
 # Get data cubes paths
 paths <- ebv_datacubepaths(file, verbose = FALSE)
@@ -74,12 +83,12 @@ Before creating an EBVCube, you need to define its structure and prepare the dat
 ::: {.g-col-12 .g-col-md-6 .border .rounded .p-3}
 **Creation settings**
 
-[The coordinate reference system, spatial extent, resolution, exact time steps, and no-data value used to define the dimensions of the EBVCube. You provide these to `ebv_create()` in Unit 4.]{.small .text-muted}
+[The coordinate reference system, spatial extent, resolution, exact time steps, and no-data value used to define the dimensions of the EBVCube. You provide these to `ebv_create()` in [@sec-creating].]{.small .text-muted}
 :::
 :::
 
 ::: {.callout-important title="Coverage and exact time steps are different"}
-The metadata JSON describes the dataset's temporal **coverage**, for example 1900–2050. The exact time steps stored in the EBVCube, such as `1900`, `2015`, and `2050`, are provided separately through `ebv_create(timesteps = ...)` in Unit 4.
+The metadata JSON describes the dataset's temporal **coverage**, for example 1900–2050. The exact time steps stored in the EBVCube, such as `1900`, `2015`, and `2050`, are provided separately through `ebv_create(timesteps = ...)` in [@sec-creating].
 
 The same principle applies to space: the metadata describes the dataset's spatial coverage, while `ebv_create()` receives the exact coordinate reference system, extent, and resolution used to construct the grid.
 :::
@@ -103,9 +112,9 @@ The key distinction is therefore:
 - **scenarios × metrics** determines the number of data cubes;
 - **entities × dates × scenarios × metrics** determines the number of spatial slices needed to populate them.
 
-## ## Prepare your own data {.unnumbered}
+## Prepare your own data
 
-If you are following the published example, use this section as a checklist for later. If you are working with your own biodiversity data, check these points before continuing to Unit 4.
+If you are following the published example, use this section as a checklist for later. If you are working with your own biodiversity data, check these points before continuing to [@sec-creating].
 
 ::: {.grid}
 
@@ -145,7 +154,7 @@ If you are following the published example, use this section as a checklist for 
 ```{r}
 #| eval: false
 # Install and/or load library
-install.package('terra')
+install.packages("terra")
 library(terra)
 
 # List all the GeoTIFFs from your folder
@@ -159,15 +168,13 @@ Use this only with your own data. It is a quick first check, not a replacement f
 
 ## Create the metadata JSON
 
-Every EBVCube is created from a metadata JSON that describes the dataset and its scenario–metric hierarchy. There are two ways to create it. The **EBV Data Portal - is the recommended route** since its form guides you through the required fields and controlled vocabularies. Alternatively, `ebv_metadata()` allows you to generate the metadata in R.
+Every EBVCube is created from a metadata JSON that describes the dataset and its scenario–metric hierarchy. There are two ways to create it. The **EBV Data Portal is the recommended route**, because its form guides you through the required fields and controlled vocabularies. Alternatively, `ebv_metadata()` generates the metadata in R.
 
 ### Path A — EBV Data Portal
 
 Open **Uploads → New Upload** in the EBV Data Portal. Complete the required fields in the first two tabs, then use the third tab to generate and download the metadata JSON.
 
 ::: {.panel-tabset}
-#### General information
-
 #### General information
 
 Add the title, creation date, summary, methods, creators, licence, and related DOIs, among other general information.
@@ -182,7 +189,7 @@ Choose the EBV class, EBV name, and entity type from the portal's fixed lists. A
 
 #### Data upload
 
-Click **Download Metadata** to save the `.json` file. This is the file you pass to `ebv_create()` in Unit 4. You return to this tab later to upload the finished netCDF.
+You visit this tab twice. **Now**, click **Download Metadata** to save the `.json` file: this is the file you pass to `ebv_create()` in [@sec-creating]. **Later**, in [@sec-uploading], you return to the same tab to attach the finished netCDF and submit the dataset.
 
 ![New upload — Data upload, with the Download Metadata link.](images/portal-upload-data.png){#fig-upload-data fig-alt="EBV Data Portal new upload, Data upload tab"}
 :::
@@ -251,7 +258,7 @@ json <- ebv_metadata(
 
 Whichever path you choose, review the final JSON before building the file. Use the portal form or `?ebv_metadata` to check controlled vocabulary values; do not invent close-sounding alternatives.
 
-## Before moving to Unit 4
+## Before moving on
 
 You now have the information needed to define an EBVCube:
 
@@ -262,5 +269,5 @@ You now have the information needed to define an EBVCube:
 ::: {.callout-tip appearance="simple"}
 **Checkpoint.** Before continuing, make sure you can explain the difference between the **nine data cubes** and the **81 spatial slices** in dataset id = 30, and identify the metadata JSON, entity names, creation settings, and data values needed to create an EBVCube.
 
-In [Unit 4](04-creating-the-cube.qmd), you will use these components to create the netCDF and populate its data cubes.
+In [@sec-creating], you use these components to create the netCDF and populate its data cubes.
 :::
